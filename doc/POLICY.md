@@ -307,10 +307,10 @@ for i in 1 2 3 4 5; do time zsh -i -c exit; done
   on its own. DOT_ZSH keeps tracking new zsh releases as they appear: there
   is no fixed target version at which support is meant to stop, and nothing
   here assumes a specific future zsh release number.
-- Detect the capability where the question is really about a capability: the
-  name of an operating system, a distribution, or a terminal emulator often
-  answers a question the tree is not asking, and `is-at-least` or a
-  `$+functions`/`$+builtins` check answers the real one instead.
+- Check whether the required capability is available rather than relying on
+  the name of an operating system, distribution, or terminal emulator. Use
+  checks such as `is-at-least`, `$+functions`, or `$+builtins` to determine
+  whether the required capability is supported.
   `$OSTYPE` branches that remain in the tree are for paths and other
   platform-specific facts, not a substitute for capability detection, and
   using one where the path or the OS itself is genuinely what varies is not

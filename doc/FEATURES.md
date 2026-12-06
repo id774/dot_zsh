@@ -37,7 +37,7 @@ Specifically, it covers:
 This document does not attempt to explain every standard zsh feature
 used by the implementation. It explains the parts added or changed by DOT_ZSH.
 
-The implementation is the primary source of fact for what currently happens.
+The implementation is the primary source of information about actual behavior.
 This document records the intended user-facing behavior. When the two
 disagree, the implementation is not treated as correct by default: the
 history and the intended behavior are checked, and if the implementation

@@ -57,7 +57,7 @@ behavior can be traced back to its configuration.
 | Aliases | Adds shortcuts and changes behavior of commands such as `cp`, `mv`, `rm`, `ls`, and `crontab` | `dot_zsh/plugins/alias.zsh` |
 | PATH and environment | Rebuilds base PATH and configures language, pager, editor, temporary-directory, and tool variables | `dot_zsh/lib/base.zsh`, `dot_zsh/plugins/*.zsh` |
 | Helper commands | Provides `extract` and `runcpp`, plus archive and source-file suffix aliases | `extract.zsh`, `runcpp.zsh` |
-| Prompt and VCS | Configures the left prompt and, on zsh 4.3.7 and later, right-side VCS information; also configures terminal titles | `prompt.zsh`, `vcs_info.zsh`, `title.zsh` |
+| Prompt and VCS | Configures the left prompt and, on zsh 4.3.7 and later, right-side VCS information. It also configures terminal titles | `prompt.zsh`, `vcs_info.zsh`, `title.zsh` |
 | GNU Screen | Can automatically replace the shell with GNU Screen when the marker and runtime conditions match | `dot_zsh/lib/screen.zsh` |
 | User override | Loads `~/.zshrc_local` after repository configuration | `dot_zshrc` |
 
@@ -176,8 +176,8 @@ Source:
 
 | Area | Configured state | User-visible effect |
 | --- | --- | --- |
-| Completion | Enables `LIST_PACKED`, `AUTO_PARAM_SLASH`, `MARK_DIRS`, `LIST_TYPES`, `AUTO_LIST`, `AUTO_MENU`, `AUTO_PARAM_KEYS`, `COMPLETE_IN_WORD`; disables `AUTO_REMOVE_SLASH`, `MENU_COMPLETE` | Changes completion menus, candidate display, slash handling, and in-word completion |
-| History | Enables `EXTENDED_HISTORY`, `APPEND_HISTORY`, `INC_APPEND_HISTORY`, `SHARE_HISTORY`, `HIST_IGNORE_ALL_DUPS`, `HIST_IGNORE_DUPS`, `HIST_SAVE_NO_DUPS`, `HIST_IGNORE_SPACE`, `HIST_REDUCE_BLANKS`, `HIST_NO_STORE`, `HIST_EXPAND`; disables `HIST_VERIFY` | Makes history shared and incremental while suppressing duplicates and selected entries |
+| Completion | Enables `LIST_PACKED`, `AUTO_PARAM_SLASH`, `MARK_DIRS`, `LIST_TYPES`, `AUTO_LIST`, `AUTO_MENU`, `AUTO_PARAM_KEYS`, `COMPLETE_IN_WORD`. It disables `AUTO_REMOVE_SLASH` and `MENU_COMPLETE` | Changes completion menus, candidate display, slash handling, and in-word completion |
+| History | Enables `EXTENDED_HISTORY`, `APPEND_HISTORY`, `INC_APPEND_HISTORY`, `SHARE_HISTORY`, `HIST_IGNORE_ALL_DUPS`, `HIST_IGNORE_DUPS`, `HIST_SAVE_NO_DUPS`, `HIST_IGNORE_SPACE`, `HIST_REDUCE_BLANKS`, `HIST_NO_STORE`, `HIST_EXPAND`. It disables `HIST_VERIFY` | Makes history shared and incremental while suppressing duplicates and selected entries |
 | Directory navigation | Enables `AUTO_CD`, `AUTO_PUSHD`, `PUSHD_IGNORE_DUPS`, `PUSHD_TO_HOME`, `PUSHD_SILENT`, `CDABLE_VARS`, `AUTO_NAME_DIRS` | Makes directory changes and directory-stack use more automatic |
 | Globbing and expansion | Enables `EXTENDED_GLOB`, `BRACE_CCL`, `NUMERIC_GLOB_SORT`, `EQUALS`, `PATH_DIRS`, `MAGIC_EQUAL_SUBST` | Enables extended zsh matching and expansion behavior |
 | Word splitting | Enables `SH_WORD_SPLIT` | Unquoted parameter expansion can use Bourne-shell-like word splitting |
@@ -2816,7 +2816,7 @@ DOT_ZSH are listed below.
 
 | Area | Variables | Value or condition | Main source |
 | --- | --- | --- | --- |
-| Core shell | `PATH`, `LANG`, `HISTFILE`, `HISTSIZE`, `SAVEHIST`, `G_FILENAME_ENCODING`, `TIME_STYLE` | Configured during base startup; PATH and `LANG` depend on platform or terminal conditions | `lib/base.zsh` |
+| Core shell | `PATH`, `LANG`, `HISTFILE`, `HISTSIZE`, `SAVEHIST`, `G_FILENAME_ENCODING`, `TIME_STYLE` | Configured during base startup. PATH and `LANG` depend on platform or terminal conditions | `lib/base.zsh` |
 | R | `R_HOME` | Set to `/usr/lib/R` when that directory exists | `R.zsh` |
 | Java | `JAVA_HOME`, `_JAVA_OPTIONS` | Configured for non-root users according to matching Java installation paths | `java.zsh` |
 | Libraries | `LD_LIBRARY_PATH`, `LD_FLAGS` | Set to `/usr/local/lib:/usr/lib` | `ldlib.zsh` |
@@ -2825,7 +2825,7 @@ DOT_ZSH are listed below.
 | Python | `PYTHONDONTWRITEBYTECODE`, `FLASK_ENV` | Set to `1` and `development` respectively | `python.zsh` |
 | Ruby | `RUBYOPT` | Set to `-rrubygems` | `ruby.zsh` |
 | User script paths | `SCRIPTS`, `PRIVATE` | Set for non-root users only when the corresponding directories below `$HOME` exist | `scripts.zsh` |
-| Temporary directory | `TMP`, `TMPDIR`, `TEMPDIR` | When `TMP` is unset, sets them to `$HOME/.tmp` only if that directory exists; otherwise leaves them unset | `settmp.zsh` |
+| Temporary directory | `TMP`, `TMPDIR`, `TEMPDIR` | When `TMP` is unset, sets them to `$HOME/.tmp` if that directory exists and otherwise leaves them unset | `settmp.zsh` |
 | SQLite | `SQLITE_TMPDIR` | Uses `${TMP:-/tmp}` | `sqlite3.zsh` |
 | Proxy template | `PROXY`, `http_proxy`, `https_proxy`, `ftp_proxy`, `HTTP_PROXY`, `HTTPS_PROXY`, `FTP_PROXY`, `no_proxy` | Not set automatically in the default configuration | `proxy.zsh` |
 
@@ -2960,9 +2960,9 @@ already know.
 
 | Command | Common / default definition | Platform-specific alternative | User-visible effect |
 | --- | --- | --- | --- |
-| `rm` | `rm -i` | `grm -i` with macOS GNU coreutils; `trash` for a non-root macOS user when available | Deletion becomes interactive or is redirected through Trash |
-| `cp` | `cp -avi` on GNU-style platforms | `cp -RpPvi` with native macOS; `gcp -avi` with macOS GNU coreutils; `cp -RpiP` on Solaris | Copy behavior follows the supported platform command set |
-| `mv` | `mv -vi` on GNU-style and native macOS paths | `gmv -vi` with macOS GNU coreutils; `mv -i` on Solaris | Moving is interactive, and verbose where the configured platform command supports it |
+| `rm` | `rm -i` | Uses `grm -i` with macOS GNU coreutils. Uses `trash` for a non-root macOS user when available | Deletion becomes interactive or is redirected through Trash |
+| `cp` | `cp -avi` on GNU-style platforms | `cp -RpPvi` with native macOS, `gcp -avi` with macOS GNU coreutils, and `cp -RpiP` on Solaris | Copy behavior follows the supported platform command set |
+| `mv` | `mv -vi` on GNU-style and native macOS paths | `gmv -vi` with macOS GNU coreutils and `mv -i` on Solaris | Moving is interactive, and verbose where the configured platform command supports it |
 | `crontab` | `crontab -i` on GNU-style non-macOS, non-Solaris platforms | Unaliased on macOS and Solaris | Interactive crontab mode is added only where supported |
 | `sudo` | `sudo ` | None | The trailing space permits alias expansion for the following command |
 
@@ -3338,7 +3338,7 @@ limits.
 | Plugin | Role | Automatic effect / condition |
 | --- | --- | --- |
 | `R.zsh` | R environment | Sets `R_HOME` when `/usr/lib/R` exists |
-| `alias.zsh` | General command aliases | Defines Git, filesystem, history, Screen, SSH, editor, macOS application, and other aliases; also changes commands such as `cp`, `mv`, and `rm` |
+| `alias.zsh` | General command aliases | Defines Git, filesystem, history, Screen, SSH, editor, macOS application, and other aliases. It also changes commands such as `cp`, `mv`, and `rm` |
 | `apps.zsh` | `/opt` application discovery | For non-root users, adds existing `/opt/*/bin` and `/opt/*/current/bin` directories to PATH |
 | `extract.zsh` | Archive extraction | Provides the `extract` function and archive suffix aliases |
 | `java.zsh` | Java environment | For non-root users, scans known JDK/JRE paths and sets `JAVA_HOME`, PATH, and `_JAVA_OPTIONS` |
@@ -3352,7 +3352,7 @@ limits.
 | `ruby.zsh` | Ruby environment | Sets `RUBYOPT=-rrubygems` and defines `be='bundle exec'` |
 | `runcpp.zsh` | C and C++ compile and run | Provides `runcpp` and `.c` / `.cpp` suffix aliases |
 | `scripts.zsh` | User script paths | For non-root users, exports `SCRIPTS` / `PRIVATE` and prepends them to PATH only when their corresponding directories exist |
-| `settmp.zsh` | Temporary directory | When `TMP` is unset, sets `TMP`, `TMPDIR`, and `TEMPDIR` to existing `$HOME/.tmp`; otherwise leaves them unchanged |
+| `settmp.zsh` | Temporary directory | When `TMP` is unset, sets `TMP`, `TMPDIR`, and `TEMPDIR` to existing `$HOME/.tmp`. Otherwise, it leaves them unchanged |
 | `sqlite3.zsh` | SQLite environment | Sets `SQLITE_TMPDIR` and defines `sqlite-csv` |
 | `title.zsh` | GNU Screen and tmux title integration | In `screen*` or `tmux*` terminals, updates the title for commands and directory changes |
 | `vcs_info.zsh` | VCS right prompt | Displays Git, SVN, or Mercurial information, or the username when no recognized VCS information exists |

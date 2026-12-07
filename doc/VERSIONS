@@ -1,6 +1,11 @@
 dot_zsh Repository Version History
 ==================================
 
+v26.12 (Release Date: TBD)
+--------------------------
+- Improve English in documentation and source comments,
+  and clarify repository maintenance policies.
+
 v26.10 (2026-10-10)
 -------------------
 - Add Java 25 JDK path detection and stop overwriting CLASSPATH with tools.jar.
